@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="theme-color" content="#ff4b72">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <title>İlişki Testi - Sizi Ne Kadar Tanıyor?</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="background-animation">
+        <div class="shape shape1"></div>
+        <div class="shape shape2"></div>
+        <div class="shape shape3"></div>
+    </div>
+
+    <div class="app-container glass">
+        <!-- Start Screen -->
+        <div id="screen-start" class="screen active">
+            <div class="icon-heart">❤️</div>
+            <h1>İlişki Testi</h1>
+            <p>Birbirinizi ne kadar iyi tanıyorsunuz?</p>
+            <div class="input-group">
+                <input type="text" id="player1-name" placeholder="1. Oyuncu Adı" autocomplete="off">
+            </div>
+            <div class="input-group">
+                <input type="text" id="player2-name" placeholder="2. Oyuncu Adı" autocomplete="off">
+            </div>
+            <button id="start-btn" class="btn primary">Oyuna Başla</button>
+            <p class="creator-text">created by Mustafa Kaan Yıldız</p>
+        </div>
+
+        <!-- Pass Screen (Intermission) -->
+        <div id="screen-pass" class="screen">
+            <div class="icon-alert">🤫</div>
+            <h2 id="pass-title">Sıra Sende!</h2>
+            <p id="pass-message">Lütfen telefonu 1. oyuncu alsın, göz ucuyla bile olsa bakmayın!</p>
+            <button id="ready-btn" class="btn primary">Hazırım, başla</button>
+        </div>
+
+        <!-- Quiz Screen -->
+        <div id="screen-quiz" class="screen">
+            <div class="progress-bar">
+                <div class="progress" id="quiz-progress"></div>
+            </div>
+            <div class="quiz-header">
+                <span id="current-player-name" class="player-badge">Oyuncu 1</span>
+                <span id="question-counter">1/10</span>
+            </div>
+            <h2 id="quiz-question" class="question-text">Soru buraya gelecek</h2>
+            <div class="options-grid" id="quiz-options">
+                <!-- Seçenekler JS ile doldurulacak -->
+            </div>
+        </div>
+
+        <!-- Guess Phase Intro -->
+        <div id="screen-guess-intro" class="screen">
+            <div class="icon-stars">✨</div>
+            <h2>Yüzleşme Vakti!</h2>
+            <p>Şimdi birlikte ekranın başına geçin. Acaba birbirinizi ne kadar iyi tanıyorsunuz?</p>
+            <button id="start-guess-btn" class="btn primary">Birlikte Başlayın</button>
+        </div>
+
+        <!-- Guess Phase Screen -->
+        <div id="screen-guess" class="screen" style="position: relative;">
+            <div class="progress-bar">
+                <div class="progress" id="guess-progress"></div>
+            </div>
+            <div class="quiz-header">
+                <span class="player-badge">Yüzleşme</span>
+                <span id="guess-counter">Soru 1/10</span>
+            </div>
+            <h2 id="guess-question" class="question-text">Soru buraya gelecek</h2>
+            
+            <div id="guess-turn-header" class="guess-turn-header">
+                <p><span id="guesser-name" class="highlight">Oyuncu 1</span>, sence <span id="target-name" class="highlight">Oyuncu 2</span> ne cevap verdi?</p>
+            </div>
+
+            <div class="options-grid" id="guess-options">
+                <!-- Seçenekler JS ile doldurulacak -->
+            </div>
+
+            <!-- Feedback Modal overlay -->
+            <div id="guess-feedback" class="feedback-modal hidden">
+                <div class="feedback-content" id="feedback-content-box">
+                    <h3 id="feedback-title">Doğru! 🎉</h3>
+                    <p id="feedback-text">O da böyle düşünmüş.</p>
+                    <button id="next-guess-btn" class="btn primary">Sıradaki</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Result Screen -->
+        <div id="screen-result" class="screen">
+            <div class="icon-trophy">🏆</div>
+            <h2>Sonuçlar</h2>
+            <div class="scores-container">
+                <div class="score-card">
+                    <h3 id="score-name-1">Oyuncu 1</h3>
+                    <div class="score-value"><span id="score-val-1">0</span></div>
+                    <p class="score-total">/10</p>
+                </div>
+                <div class="score-card">
+                    <h3 id="score-name-2">Oyuncu 2</h3>
+                    <div class="score-value"><span id="score-val-2">0</span></div>
+                    <p class="score-total">/10</p>
+                </div>
+            </div>
+            <p id="result-message" class="result-message">Tebrikler!</p>
+            <button id="restart-btn" class="btn secondary">Tekrar Oyna</button>
+        </div>
+
+        <button id="end-test-btn" class="end-test-btn hidden">Testi Bitir</button>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
